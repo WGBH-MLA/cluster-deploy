@@ -5,7 +5,7 @@ waf:
     enabled: true
     # DetectionOnly logs matches without blocking; switch to On once the
     # logs show no false positives against real AAPB traffic.
-    ruleEngine: On
+    ruleEngine: 'On'
     paranoiaLevel: 1
     inboundAnomalyScoreThreshold: 5
     outboundAnomalyScoreThreshold: 4
