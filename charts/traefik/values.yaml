@@ -5,7 +5,7 @@ waf:
     enabled: true
     # DetectionOnly logs matches without blocking; switch to On once the
     # logs show no false positives against real AAPB traffic.
-    ruleEngine: DetectionOnly
+    ruleEngine: On
     paranoiaLevel: 1
     inboundAnomalyScoreThreshold: 5
     outboundAnomalyScoreThreshold: 4
@@ -101,12 +101,12 @@ traefik:
   # Keep one replica per AZ so every zonal NLB node has a local ready endpoint
   # (required because service.spec.externalTrafficPolicy is Local).
   topologySpreadConstraints:
-    - maxSkew: 1
-      topologyKey: topology.kubernetes.io/zone
-      whenUnsatisfiable: ScheduleAnyway
-      labelSelector:
-        matchLabels:
-          app.kubernetes.io/name: traefik
+  - maxSkew: 1
+    topologyKey: topology.kubernetes.io/zone
+    whenUnsatisfiable: ScheduleAnyway
+    labelSelector:
+      matchLabels:
+        app.kubernetes.io/name: traefik
 
   service:
     annotations:
