@@ -1,3 +1,20 @@
+# Coraza WAF middleware for AAPB, rendered by templates/aapb-waf.yaml.
+# Reference it from AAPB routes as `traefik-aapb-waf@kubernetescrd`.
+waf:
+  aapb:
+    enabled: true
+    # DetectionOnly logs matches without blocking; switch to On once the
+    # logs show no false positives against real AAPB traffic.
+    ruleEngine: DetectionOnly
+    paranoiaLevel: 1
+    inboundAnomalyScoreThreshold: 5
+    outboundAnomalyScoreThreshold: 4
+    # Directives placed before the CRS rules are loaded (e.g. ctl: exclusions via SecRule).
+    preCrsDirectives: []
+    # Directives placed after the CRS rules are loaded (e.g. SecRuleRemoveById,
+    # SecRuleUpdateTargetById), needed to tune out false positives.
+    postCrsDirectives: []
+
 traefik:
   deployment:
     podAnnotations:
@@ -14,6 +31,9 @@ traefik:
       simple-cache:
         moduleName: github.com/ciaranj/cacheify
         version: v1.0.0
+      coraza:
+        moduleName: github.com/jcchavezs/coraza-http-wasm-traefik
+        version: v0.3.0
   ingressRoute:
     dashboard:
       enabled: true
