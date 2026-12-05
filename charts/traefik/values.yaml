@@ -98,6 +98,7 @@ traefik:
     kubernetesCRD:
       allowExternalNameServices: true
       enabled: true
+      allowCrossNamespace: true
     kubernetesIngress:
       allowExternalNameServices: true
 
