@@ -1,0 +1,28 @@
+{{- if .Values.waf.aapb.enabled }}
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: aapb-waf
+spec:
+  plugin:
+    coraza:
+      # The plugin wasm embeds the OWASP CRS (includeCRS defaults to true).
+      directives:
+        - Include @coraza.conf-recommended
+        - SecRuleEngine {{ .Values.waf.aapb.ruleEngine }}
+        # The wasm sandbox can't write audit logs; matches go to Traefik's log instead.
+        - SecAuditEngine Off
+        # Avoid buffering response bodies (media, large JSON) in the proxy.
+        - SecResponseBodyAccess Off
+        - Include @crs-setup.conf.example
+        - SecAction "id:900000,phase:1,pass,nolog,t:none,setvar:tx.blocking_paranoia_level={{ .Values.waf.aapb.paranoiaLevel }}"
+        - SecAction "id:900001,phase:1,pass,nolog,t:none,setvar:tx.detection_paranoia_level={{ .Values.waf.aapb.paranoiaLevel }}"
+        - SecAction "id:900110,phase:1,pass,nolog,t:none,setvar:tx.inbound_anomaly_score_threshold={{ .Values.waf.aapb.inboundAnomalyScoreThreshold }},setvar:tx.outbound_anomaly_score_threshold={{ .Values.waf.aapb.outboundAnomalyScoreThreshold }}"
+        {{- range .Values.waf.aapb.preCrsDirectives }}
+        - {{ . | quote }}
+        {{- end }}
+        - Include @owasp_crs/*.conf
+        {{- range .Values.waf.aapb.postCrsDirectives }}
+        - {{ . | quote }}
+        {{- end }}
+{{- end }}
