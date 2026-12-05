@@ -10,7 +10,10 @@ waf:
     inboundAnomalyScoreThreshold: 5
     outboundAnomalyScoreThreshold: 4
     # Directives placed before the CRS rules are loaded (e.g. ctl: exclusions via SecRule).
-    preCrsDirectives: []
+    preCrsDirectives:
+    - "SecAction \"id:900280,phase:1,pass,nolog,t:none,setvar:'tx.allowed_request_content_type_charset=|utf-8|'\""
+    - |-
+      SecRule MULTIPART_PART_HEADERS "@rx (?i)charset\s*=\s*\"?(?:[^u\"\s;]|u[^t]|ut[^f]|utf[^-]|utf-[^8])" "id:9000110,phase:2,t:none,deny,status:403,log,msg:'Non-UTF-8 charset in multipart part (CVE-2026-132825)'"
     # Directives placed after the CRS rules are loaded (e.g. SecRuleRemoveById,
     # SecRuleUpdateTargetById), needed to tune out false positives.
     postCrsDirectives: []
