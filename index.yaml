@@ -1318,6 +1318,19 @@ entries:
   traefik:
   - apiVersion: v2
     appVersion: v3.8.0
+    created: "2026-12-05T01:33:08.738987694Z"
+    dependencies:
+    - name: traefik
+      repository: https://traefik.github.io/charts
+      version: 43.1.0
+    description: Traefik ingress controller and reverse proxy
+    digest: 86737816759337e12b5c4e48cd3a340fd68dbd8a460782eaaf5e021a2f4b7f07
+    name: traefik
+    urls:
+    - https://github.com/WGBH-MLA/cluster-deploy/releases/download/traefik-0.5.1/traefik-0.5.1.tgz
+    version: 0.5.1
+  - apiVersion: v2
+    appVersion: v3.8.0
     created: "2026-12-05T00:24:12.258917501Z"
     dependencies:
     - name: traefik
@@ -1417,4 +1430,4 @@ entries:
     urls:
     - https://github.com/WGBH-MLA/cluster-deploy/releases/download/whoami-0.0.1/whoami-0.0.1.tgz
     version: 0.0.1
-generated: "2026-12-05T00:24:12.258995198Z"
+generated: "2026-12-05T01:33:08.73915046Z"
