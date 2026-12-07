@@ -9,6 +9,27 @@ waf:
     paranoiaLevel: 1
     inboundAnomalyScoreThreshold: 5
     outboundAnomalyScoreThreshold: 4
+    # CRS rule files to load. The plugin builds a separate copy of every rule for each
+    # in-flight request, so each file loaded costs memory under concurrency.
+    # Not loaded, because they cannot match this Rails/Solr stack:
+    #   REQUEST-905 (Apache/localhost exceptions), REQUEST-933 (PHP), REQUEST-943 (session fixation),
+    #   RESPONSE-950..955/959/980 (response-body rules; SecResponseBodyAccess is Off).
+    # To load another file, append its name (without .conf).
+    crsRuleFiles:
+    - REQUEST-901-INITIALIZATION
+    - REQUEST-911-METHOD-ENFORCEMENT
+    - REQUEST-913-SCANNER-DETECTION
+    - REQUEST-920-PROTOCOL-ENFORCEMENT
+    - REQUEST-921-PROTOCOL-ATTACK
+    - REQUEST-922-MULTIPART-ATTACK
+    - REQUEST-930-APPLICATION-ATTACK-LFI
+    - REQUEST-931-APPLICATION-ATTACK-RFI
+    - REQUEST-932-APPLICATION-ATTACK-RCE
+    - REQUEST-934-APPLICATION-ATTACK-GENERIC
+    - REQUEST-941-APPLICATION-ATTACK-XSS
+    - REQUEST-942-APPLICATION-ATTACK-SQLI
+    - REQUEST-944-APPLICATION-ATTACK-JAVA
+    - REQUEST-949-BLOCKING-EVALUATION
     # Directives placed before the CRS rules are loaded (e.g. ctl: exclusions via SecRule).
     preCrsDirectives:
     - "SecAction \"id:900280,phase:1,pass,nolog,t:none,setvar:'tx.allowed_request_content_type_charset=|utf-8|'\""

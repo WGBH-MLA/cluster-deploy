@@ -21,7 +21,9 @@ spec:
         {{- range .Values.waf.aapb.preCrsDirectives }}
         - {{ . | quote }}
         {{- end }}
-        - Include @owasp_crs/*.conf
+        {{- range .Values.waf.aapb.crsRuleFiles }}
+        - Include @owasp_crs/{{ . }}.conf
+        {{- end }}
         {{- range .Values.waf.aapb.postCrsDirectives }}
         - {{ . | quote }}
         {{- end }}
