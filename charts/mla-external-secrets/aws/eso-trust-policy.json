@@ -12,6 +12,18 @@
           "oidc.eks.us-east-1.amazonaws.com/id/914A886F9E8342BC60F830DB3525F670:sub": "system:serviceaccount:external-secrets:external-secrets-operator"
         }
       }
+    },
+    {
+      "Effect": "Allow",
+      "Principal": {
+        "Federated": "arn:aws:iam::127946490116:oidc-provider/oidc.eks.us-east-1.amazonaws.com/id/039C2F4513FDE66596C647C211260337"
+      },
+      "Action": "sts:AssumeRoleWithWebIdentity",
+      "Condition": {
+        "StringEquals": {
+          "oidc.eks.us-east-1.amazonaws.com/id/039C2F4513FDE66596C647C211260337:sub": "system:serviceaccount:external-secrets:external-secrets-operator"
+        }
+      }
     }
   ]
 }
