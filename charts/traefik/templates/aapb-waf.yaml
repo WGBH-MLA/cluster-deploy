@@ -10,6 +10,7 @@ spec:
       directives:
         - Include @coraza.conf-recommended
         - SecRuleEngine {{ .Values.waf.aapb.ruleEngine }}
+        - SecRequestBodyAccess {{ .Values.waf.aapb.requestBodyAccess }}
         # The wasm sandbox can't write audit logs; matches go to Traefik's log instead.
         - SecAuditEngine Off
         # Avoid buffering response bodies (media, large JSON) in the proxy.
@@ -21,7 +22,9 @@ spec:
         {{- range .Values.waf.aapb.preCrsDirectives }}
         - {{ . | quote }}
         {{- end }}
-        - Include @owasp_crs/*.conf
+        {{- range .Values.waf.aapb.crsRuleFiles }}
+        - Include @owasp_crs/{{ . }}.conf
+        {{- end }}
         {{- range .Values.waf.aapb.postCrsDirectives }}
         - {{ . | quote }}
         {{- end }}

@@ -6,12 +6,40 @@ waf:
     # DetectionOnly logs matches without blocking; switch to On once the
     # logs show no false positives against real AAPB traffic.
     ruleEngine: 'On'
+    # Must stay 'Off': with body inspection on, the Coraza plugin (v0.3.0) returns 500 for
+    # every HTTP/2 POST that has a body (e.g. /catalog/{id}/track, /turnstile_verify).
+    # Rules on the request body (ARGS_POST, multipart parts) therefore don't run.
+    requestBodyAccess: 'Off'
     paranoiaLevel: 1
     inboundAnomalyScoreThreshold: 5
     outboundAnomalyScoreThreshold: 4
+    # CRS rule files to load. The plugin builds a separate copy of every rule for each
+    # in-flight request, so each file loaded costs memory under concurrency.
+    # Not loaded, because they cannot match this Rails/Solr stack:
+    #   REQUEST-905 (Apache/localhost exceptions), REQUEST-933 (PHP), REQUEST-943 (session fixation),
+    #   RESPONSE-950..955/959/980 (response-body rules; SecResponseBodyAccess is Off).
+    # To load another file, append its name (without .conf).
+    crsRuleFiles:
+    - REQUEST-901-INITIALIZATION
+    - REQUEST-911-METHOD-ENFORCEMENT
+    - REQUEST-913-SCANNER-DETECTION
+    - REQUEST-920-PROTOCOL-ENFORCEMENT
+    - REQUEST-921-PROTOCOL-ATTACK
+    - REQUEST-922-MULTIPART-ATTACK
+    - REQUEST-930-APPLICATION-ATTACK-LFI
+    - REQUEST-931-APPLICATION-ATTACK-RFI
+    - REQUEST-932-APPLICATION-ATTACK-RCE
+    - REQUEST-934-APPLICATION-ATTACK-GENERIC
+    - REQUEST-941-APPLICATION-ATTACK-XSS
+    - REQUEST-942-APPLICATION-ATTACK-SQLI
+    - REQUEST-944-APPLICATION-ATTACK-JAVA
+    - REQUEST-949-BLOCKING-EVALUATION
     # Directives placed before the CRS rules are loaded (e.g. ctl: exclusions via SecRule).
     preCrsDirectives:
     - "SecAction \"id:900280,phase:1,pass,nolog,t:none,setvar:'tx.allowed_request_content_type_charset=|utf-8|'\""
+    # AAPB has no multipart forms; rejecting them by header covers the CVE-2026-132825 vector
+    # while request-body inspection is off (the part-charset rule below needs it on).
+    - SecRule REQUEST_HEADERS:Content-Type "@rx (?i)^\s*multipart/" "id:9000111,phase:1,t:none,deny,status:403,log,msg:'Multipart request not used by AAPB (CVE-2026-132825)'"
     - |-
       SecRule MULTIPART_PART_HEADERS "@rx (?i)charset\s*=\s*\"?(?:[^u\"\s;]|u[^t]|ut[^f]|utf[^-]|utf-[^8])" "id:9000110,phase:2,t:none,deny,status:403,log,msg:'Non-UTF-8 charset in multipart part (CVE-2026-132825)'"
     # Directives placed after the CRS rules are loaded (e.g. SecRuleRemoveById,
