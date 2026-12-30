@@ -3,18 +3,31 @@ argo-cd:
     addPrometheusAnnotations: true
     domain: cd.dev.wgbh-mla.org
   dex:
-    enabled: false  
+    enabled: false
   configs:
     cm:
       kustomize.buildOptions: --enable-helm
     params:
       server.insecure: true
+    secret:
+      createSecret: false
   server:
     ingress:
       enabled: true
       tls: true
     certificate:
       enabled: true
+      issuer:
+        kind: ClusterIssuer
+        name: letsencrypt-production
+        group: cert-manager.io
+  applicationSet:
+    ingress:
+      enabled: true
+      tls: true
+    certificate:
+      enabled: true
+      domain: stage.dev.wgbh-mla.org
       issuer:
         kind: ClusterIssuer
         name: letsencrypt-production
