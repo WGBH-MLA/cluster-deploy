@@ -22,6 +22,7 @@ argo-cd:
   applicationSet:
     ingress:
       enabled: true
+      hostname: stage.dev.wgbh-mla.org
       tls: true
     certificate:
       enabled: true
