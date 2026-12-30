@@ -109,6 +109,19 @@ entries:
     version: 0.2.2
   argo-events:
   - apiVersion: v2
+    appVersion: v1.9.14
+    created: "2026-12-30T22:09:03.444895181Z"
+    dependencies:
+    - name: argo-events
+      repository: https://argoproj.github.io/argo-helm
+      version: 2.5.1
+    description: Event-driven automation for Kubernetes with Argo Events
+    digest: 64d794b9e2c96b2a21bce2e34bcc8a68f79142f2bbd0be526196e7b597ef9545
+    name: argo-events
+    urls:
+    - https://github.com/WGBH-MLA/cluster-deploy/releases/download/argo-events-0.1.1/argo-events-0.1.1.tgz
+    version: 0.1.1
+  - apiVersion: v2
     appVersion: v1.9.10
     created: "2026-05-06T17:36:34.784704683Z"
     dependencies:
@@ -1446,4 +1459,4 @@ entries:
     urls:
     - https://github.com/WGBH-MLA/cluster-deploy/releases/download/whoami-0.0.1/whoami-0.0.1.tgz
     version: 0.0.1
-generated: "2026-12-30T22:05:53.792543255Z"
+generated: "2026-12-30T22:09:03.44512952Z"
