@@ -2,6 +2,22 @@ apiVersion: v1
 entries:
   argo-cd:
   - apiVersion: v2
+    appVersion: v3.6.7
+    created: "2026-12-30T22:05:53.792362Z"
+    dependencies:
+    - name: argo-cd
+      repository: https://argoproj.github.io/argo-helm
+      version: 10.21.2
+    - name: argocd-image-updater
+      repository: oci://ghcr.io/argoproj/argo-helm
+      version: 1.5.4
+    description: Application management and continuous deployment with Argo CD
+    digest: 2bc806008ad6b9138a49a8483aa4e16c339fc8764f19681e99b60b3e5d42135c
+    name: argo-cd
+    urls:
+    - https://github.com/WGBH-MLA/cluster-deploy/releases/download/argo-cd-0.3.7/argo-cd-0.3.7.tgz
+    version: 0.3.7
+  - apiVersion: v2
     appVersion: v3.6.0
     created: "2026-11-24T19:26:45.707410095Z"
     dependencies:
@@ -1430,4 +1446,4 @@ entries:
     urls:
     - https://github.com/WGBH-MLA/cluster-deploy/releases/download/whoami-0.0.1/whoami-0.0.1.tgz
     version: 0.0.1
-generated: "2026-12-05T01:33:08.73915046Z"
+generated: "2026-12-30T22:05:53.792543255Z"
